@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>365 Dias de Conteúdo | Roteiros prontos o ano inteiro</title>
+  <meta name="description" content="12 roteiros prontos por mês para a sua profissão. Pagamento único de R$ 49,90 por 1 ano.">
+  <meta property="og:title" content="365 Dias de Conteúdo">
+  <meta property="og:description" content="12 roteiros prontos por mês para a sua profissão.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="[URL DA PÁGINA]">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta name="theme-color" content="#050505">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #050505;
+      --ink: #0b0b0b;
+      --graphite: #121212;
+      --line: rgba(255,255,255,.09);
+      --white: #ffffff;
+      --muted: #9a9a9a;
+      --lime: #c6ff00;
+      --lime-deep: #4d7a00;
+      --radius-lg: 32px;
+      --radius-md: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    img { display: block; width: 100%; height: auto; }
+    a { color: inherit; }
+
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 10px; }
+
+    .wrap { width: min(100% - 40px, 560px); margin-inline: auto; }
+
+    section { padding: 64px 0; }
+
+    h1, h2 { letter-spacing: -0.025em; line-height: 1.08; font-weight: 900; }
+    h1 { font-size: clamp(2.1rem, 9vw, 3.6rem); }
+    h2 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+
+    .sub { color: var(--muted); font-size: 1.05rem; margin-top: 16px; }
+
+    .kicker {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--lime);
+      border: 1px solid rgba(198,255,0,.35);
+      background: rgba(198,255,0,.08);
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    /* Moldura arredondada para imagens */
+    .frame {
+      margin-top: 36px;
+      padding: 10px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
+      border: 1px solid rgba(198,255,0,.22);
+      box-shadow: 0 30px 70px -30px rgba(198,255,0,.25), 0 0 0 6px rgba(255,255,255,.02);
+    }
+    .frame img {
+      border-radius: 24px;
+    }
+
+    /* Botão único por seção */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 420px;
+      margin-inline: auto;
+      padding: 19px 24px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--black);
+      font-weight: 900;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 16px 40px -14px rgba(198,255,0,.6);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 20px 48px -12px rgba(198,255,0,.7); }
+
+    .micro { display: block; margin-top: 14px; font-size: .85rem; color: var(--muted); }
+
+    /* Header */
+    .logo {
+      display: block;
+      padding: 22px 0 0;
+      font-weight: 900;
+      font-size: .95rem;
+      letter-spacing: -.01em;
+      text-decoration: none;
+    }
+    .logo span { color: var(--lime); }
+
+    /* Hero */
+    .hero { padding-top: 28px; }
+    .hero h1 { margin-top: 6px; }
+    .hero h1 em { font-style: normal; color: var(--lime); }
+    .hero .btn { margin-top: 32px; }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .chips span {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--graphite);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    /* Aba branca */
+    .tab {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 52px 26px;
+      margin: 0 -4px;
+      box-shadow: 0 30px 80px -30px rgba(0,0,0,.8);
+    }
+    .tab .sub { color: #4a4a4a; }
+    .tab .kicker {
+      color: var(--lime-deep);
+      border-color: rgba(77,122,0,.35);
+      background: rgba(198,255,0,.22);
+    }
+
+    .prof-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 30px;
+      text-align: center;
+    }
+    .prof-grid span {
+      padding: 14px 10px;
+      border-radius: 18px;
+      background: #f2f2f2;
+      font-size: .92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+    }
+
+    /* FAQ */
+    .faq { margin-top: 28px; display: grid; gap: 10px; text-align: left; }
+    details {
+      background: var(--graphite);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 0 20px;
+    }
+    details[open] { border-color: rgba(198,255,0,.4); }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 0;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: .98rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--lime); font-size: 1.4rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { padding: 0 0 18px; color: #c9c9c9; font-size: .95rem; }
+
+    /* Oferta (última seção) */
+    .offer { padding-bottom: 40px; }
+    .offer .tab { padding: 48px 24px 40px; }
+    .price-old { color: #7a7a7a; text-decoration: line-through; font-size: 1.05rem; margin-top: 26px; }
+    .price-new {
+      font-size: clamp(3.6rem, 16vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: -.04em;
+      line-height: 1;
+      color: var(--black);
+    }
+    .price-new small { font-size: .42em; letter-spacing: 0; }
+    .price-terms {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--black);
+      color: var(--lime);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .offer .btn { margin-top: 30px; }
+    .offer .micro { color: #555; }
+
+    footer {
+      padding: 28px 0 44px;
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    footer a { color: var(--muted); }
+
+    /* Entrada suave, sem esconder conteúdo sem JS */
+    .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .js .rv.in { opacity: 1; transform: none; }
+
+    @media (min-width: 720px) {
+      .wrap { width: min(100% - 48px, 760px); }
+      section { padding: 88px 0; }
+      .prof-grid { grid-template-columns: repeat(4, 1fr); }
+      .tab { padding: 64px 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+      .js .rv { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="wrap">
+    <a href="#topo" class="logo">365 <span>Dias</span> de Conteúdo</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="topo">
+    <div class="wrap rv">
+      <span class="kicker">Promoção de Ano Novo</span>
+      <h1>Pare de pensar<br>no que <em>postar.</em></h1>
+      <p class="sub">12 roteiros prontos por mês, para a sua profissão.</p>
+
+      <div class="frame">
+        <img src="assets/hero.jpg" alt="Capa do 365 Dias de Conteúdo, com celular e calendário" loading="eager">
+      </div>
+
+      <div style="margin-top:32px;">
+        <a href="#oferta" class="btn" data-checkout>Quero meu acesso</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE VEM -->
+  <section>
+    <div class="wrap rv">
+      <h2>Tudo pronto<br>para gravar.</h2>
+      <div class="chips">
+        <span>Radar do mês</span>
+        <span>Roteiros completos</span>
+        <span>PDF</span>
+        <span>Planilha editável</span>
+        <span>Calendário</span>
+      </div>
+
+      <div class="frame">
+        <img src="assets/produto.jpg" alt="Caixa, tablet e caderno do 365 Dias de Conteúdo" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ROTEIRO -->
+  <section style="padding-top:0;">
+    <div class="wrap rv">
+      <div class="frame" style="margin-top:0;">
+        <img src="assets/roteiros.jpg" alt="Roteiros completos, calendário de publicação e planilha" loading="lazy">
+      </div>
+      <p class="sub" style="margin-top:28px;">Gancho, roteiro, direção, CTA e legenda. Você só grava.</p>
+    </div>
+  </section>
+
+  <!-- PROFISSÕES (aba branca) -->
+  <section style="padding-top:0;">
+    <div class="wrap rv">
+      <div class="tab">
+        <span class="kicker">Biblioteca inicial</span>
+        <h2>12 profissões</h2>
+        <div class="prof-grid">
+          <span>Esteticista</span>
+          <span>Manicure</span>
+          <span>Cabeleireiro e barbeiro</span>
+          <span>Designer de sobrancelhas e lash designer</span>
+          <span>Psicólogo</span>
+          <span>Nutricionista</span>
+          <span>Fisioterapeuta</span>
+          <span>Dentista</span>
+          <span>Personal trainer</span>
+          <span>Advogado</span>
+          <span>Corretor de imóveis</span>
+          <span>Fotógrafo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap rv">
+      <h2>Dúvidas</h2>
+      <div class="faq">
+        <details>
+          <summary>É pagamento mensal?</summary>
+          <p>Não. É um pagamento único de R$ 49,90 por 1 ano de acesso.</p>
+        </details>
+        <details>
+          <summary>Tem cobrança automática?</summary>
+          <p>Não. Sem mensalidade e sem renovação automática.</p>
+        </details>
+        <details>
+          <summary>Como recebo o acesso?</summary>
+          <p>Forma de entrega: <em>[INFORMAR FORMA DE ENTREGA]</em>. Prazo: <em>[INFORMAR PRAZO DE ACESSO]</em>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA (última seção) -->
+  <section class="offer" id="oferta">
+    <div class="wrap rv">
+      <div class="tab">
+        <span class="kicker">Promoção de Ano Novo</span>
+        <h2>365 Dias de Conteúdo</h2>
+
+        <p class="price-old">De R$ 499,90</p>
+        <p class="price-new">R$ 49,90</p>
+        <span class="price-terms">Pagamento único · 1 ano de acesso</span>
+
+        <a href="#oferta" class="btn" data-checkout>Quero meu acesso</a>
+        <span class="micro">Pague uma única vez. Sem mensalidade.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p><em>[NOME/RAZÃO SOCIAL DO RESPONSÁVEL]</em> · <em>[E-MAIL DE CONTATO]</em></p>
+      <p><a href="#politica-de-privacidade">Privacidade</a> · <a href="#termos-de-uso">Termos de uso</a></p>
+      <p>© <span id="ano">2026</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // Link de checkout único para todos os botões de compra
+    const CHECKOUT_URL = "[INSERIR LINK DE CHECKOUT]";
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.documentElement.classList.add("js");
+
+      if (/^https?:\/\//.test(CHECKOUT_URL)) {
+        document.querySelectorAll("[data-checkout]").forEach(function (el) {
+          el.setAttribute("href", CHECKOUT_URL);
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener");
+        });
+      }
+
+      var ano = document.getElementById("ano");
+      if (ano) ano.textContent = new Date().getFullYear();
+
+      var items = document.querySelectorAll(".rv");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { io.observe(el); });
+    });
+  </script>
+</body>
+</html>
