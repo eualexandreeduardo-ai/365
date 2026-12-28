@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>365 Dias de Conteúdo | Roteiros prontos o ano inteiro</title>
-  <meta name="description" content="12 roteiros prontos por mês para a sua profissão. Pagamento único de R$ 49,90 por 1 ano.">
+  <meta name="description" content="Roteiros completos por mês para a sua profissão. Pagamento único de R$ 49,90 por 1 ano.">
   <meta property="og:title" content="365 Dias de Conteúdo">
-  <meta property="og:description" content="12 roteiros prontos por mês para a sua profissão.">
+  <meta property="og:description" content="Roteiros completos por mês para a sua profissão.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="[URL DA PÁGINA]">
-  <meta property="og:image" content="assets/hero.jpg">
   <meta name="theme-color" content="#050505">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,15 +18,14 @@
   <style>
     :root {
       --black: #050505;
-      --ink: #0b0b0b;
-      --graphite: #121212;
+      --graphite: #111111;
       --line: rgba(255,255,255,.09);
       --white: #ffffff;
       --muted: #9a9a9a;
       --lime: #c6ff00;
-      --lime-deep: #4d7a00;
-      --radius-lg: 32px;
-      --radius-md: 22px;
+      --ink: #0b0b0b;
+      --radius-lg: 30px;
+      --radius-md: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,17 +41,15 @@
       text-align: center;
     }
 
-    img { display: block; width: 100%; height: auto; }
     a { color: inherit; }
-
     :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; border-radius: 10px; }
 
     .wrap { width: min(100% - 40px, 560px); margin-inline: auto; }
 
-    section { padding: 64px 0; }
+    section { padding: 72px 0; }
 
     h1, h2 { letter-spacing: -0.025em; line-height: 1.08; font-weight: 900; }
-    h1 { font-size: clamp(2.1rem, 9vw, 3.6rem); }
+    h1 { font-size: clamp(2.2rem, 9vw, 3.6rem); }
     h2 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
 
     .sub { color: var(--muted); font-size: 1.05rem; margin-top: 16px; }
@@ -65,27 +61,19 @@
       letter-spacing: .16em;
       text-transform: uppercase;
       color: var(--lime);
-      border: 1px solid rgba(198,255,0,.35);
-      background: rgba(198,255,0,.08);
-      padding: 8px 16px;
-      border-radius: 999px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
-    /* Moldura arredondada para imagens */
+    /* Moldura arredondada */
     .frame {
-      margin-top: 36px;
       padding: 10px;
       border-radius: var(--radius-lg);
       background: linear-gradient(180deg, #1a1a1a, #0a0a0a);
-      border: 1px solid rgba(198,255,0,.22);
-      box-shadow: 0 30px 70px -30px rgba(198,255,0,.25), 0 0 0 6px rgba(255,255,255,.02);
-    }
-    .frame img {
-      border-radius: 24px;
+      border: 1px solid rgba(198,255,0,.2);
+      box-shadow: 0 30px 70px -30px rgba(198,255,0,.22);
     }
 
-    /* Botão único por seção */
+    /* Botão */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -100,151 +88,236 @@
       font-weight: 900;
       font-size: 1rem;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
       box-shadow: 0 16px 40px -14px rgba(198,255,0,.6);
       transition: transform .25s ease, box-shadow .25s ease;
+      font-family: inherit;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 20px 48px -12px rgba(198,255,0,.7); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
 
     .micro { display: block; margin-top: 14px; font-size: .85rem; color: var(--muted); }
 
-    /* Header */
-    .logo {
-      display: block;
-      padding: 22px 0 0;
-      font-weight: 900;
-      font-size: .95rem;
-      letter-spacing: -.01em;
-      text-decoration: none;
-    }
-    .logo span { color: var(--lime); }
+    /* Cabeçalho limpo, só o nome da página */
+    .top { padding-top: 26px; font-size: .78rem; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
 
     /* Hero */
-    .hero { padding-top: 28px; }
-    .hero h1 { margin-top: 6px; }
+    .hero { padding-top: 48px; }
     .hero h1 em { font-style: normal; color: var(--lime); }
-    .hero .btn { margin-top: 32px; }
+    .hero .btn { margin-top: 34px; }
 
-    /* Chips */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 26px;
+    /* Mockup simples em CSS, sem texto repetido */
+    .mock {
+      position: relative;
+      height: 260px;
+      margin: 48px auto 0;
+      max-width: 360px;
     }
-    .chips span {
-      padding: 11px 18px;
-      border-radius: 999px;
+    .mock .book {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 170px;
+      height: 230px;
+      transform: translate(-60%, -50%) rotateY(-14deg);
+      border-radius: 6px 14px 14px 6px;
+      background: linear-gradient(160deg, #1d1d1d, #050505);
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 24px 30px 60px -18px rgba(0,0,0,.9), 0 0 60px -10px rgba(198,255,0,.35);
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .mock .book b {
+      font-size: 3.6rem;
+      font-weight: 900;
+      color: var(--lime);
+      letter-spacing: -.04em;
+    }
+    .mock .card {
+      position: absolute;
+      right: 0;
+      top: 20px;
+      width: 180px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--white);
+      color: var(--ink);
+      text-align: left;
+      box-shadow: 0 24px 50px -18px rgba(0,0,0,.9);
+      z-index: 3;
+    }
+    .mock .card i {
+      display: block;
+      height: 6px;
+      border-radius: 6px;
+      background: #e4e4e4;
+      margin-top: 8px;
+    }
+    .mock .card i.lime { background: var(--lime); width: 60%; }
+    .mock .card i.short { width: 70%; }
+    .mock .card small { font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #3d5c00; }
+    .mock .card strong { display: block; font-size: .85rem; line-height: 1.25; margin-top: 4px; }
+
+    /* Lista do que recebe */
+    .list {
+      margin-top: 30px;
+      display: grid;
+      gap: 12px;
+      text-align: left;
+    }
+    .list div {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--graphite);
+      border: 1px solid var(--line);
+    }
+    .list span.n {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(198,255,0,.12);
+      color: var(--lime);
+      font-weight: 900;
+      font-size: .85rem;
+    }
+    .list b { display: block; font-size: 1rem; }
+    .list small { color: var(--muted); font-size: .9rem; }
+
+    /* Passos */
+    .steps { display: grid; gap: 14px; margin-top: 32px; }
+    .step {
+      padding: 26px 22px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--line);
       background: var(--graphite);
-      font-size: .9rem;
-      font-weight: 600;
     }
+    .step b { display: block; font-size: 1.6rem; color: var(--lime); font-weight: 900; }
+    .step p { color: #cfcfcf; margin-top: 6px; }
 
-    /* Aba branca */
+    /* Aba branca (diagnóstico) */
     .tab {
       background: var(--white);
       color: var(--ink);
       border-radius: var(--radius-lg);
-      padding: 52px 26px;
-      margin: 0 -4px;
+      padding: 44px 24px;
       box-shadow: 0 30px 80px -30px rgba(0,0,0,.8);
     }
-    .tab .sub { color: #4a4a4a; }
-    .tab .kicker {
-      color: var(--lime-deep);
-      border-color: rgba(77,122,0,.35);
-      background: rgba(198,255,0,.22);
-    }
+    .tab .sub { color: #505050; }
+    .tab .kicker { color: #3d5c00; }
 
+    .quiz { margin-top: 26px; text-align: left; }
+    .q { margin-top: 22px; }
+    .q label, .q .qt { display: block; font-weight: 800; font-size: .98rem; margin-bottom: 10px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt {
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #d6d6d6;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .opt[aria-pressed="true"] { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+
+    .field {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #d6d6d6;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      background: #fff;
+    }
+    .field:focus { outline: 2px solid var(--lime); outline-offset: 2px; border-color: var(--ink); }
+
+    .tab .btn { margin-top: 30px; background: var(--ink); color: var(--lime); box-shadow: none; }
+    .tab .btn:hover { background: #1c1c1c; }
+    .hint { font-size: .8rem; color: #6a6a6a; margin-top: 12px; }
+
+    /* Profissões */
     .prof-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 30px;
-      text-align: center;
+      margin-top: 28px;
     }
     .prof-grid span {
       padding: 14px 10px;
       border-radius: 18px;
-      background: #f2f2f2;
-      font-size: .92rem;
+      border: 1px solid var(--line);
+      background: var(--graphite);
+      font-size: .9rem;
       font-weight: 700;
+      min-height: 56px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 58px;
     }
 
     /* FAQ */
     .faq { margin-top: 28px; display: grid; gap: 10px; text-align: left; }
-    details {
-      background: var(--graphite);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 0 20px;
-    }
+    details { background: var(--graphite); border: 1px solid var(--line); border-radius: 18px; padding: 0 20px; }
     details[open] { border-color: rgba(198,255,0,.4); }
-    summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 18px 0;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      font-size: .98rem;
-    }
+    summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
     summary::-webkit-details-marker { display: none; }
     summary::after { content: "+"; color: var(--lime); font-size: 1.4rem; line-height: 1; }
     details[open] summary::after { content: "–"; }
     details p { padding: 0 0 18px; color: #c9c9c9; font-size: .95rem; }
 
-    /* Oferta (última seção) */
-    .offer { padding-bottom: 40px; }
-    .offer .tab { padding: 48px 24px 40px; }
-    .price-old { color: #7a7a7a; text-decoration: line-through; font-size: 1.05rem; margin-top: 26px; }
-    .price-new {
-      font-size: clamp(3.6rem, 16vw, 4.8rem);
-      font-weight: 900;
-      letter-spacing: -.04em;
-      line-height: 1;
-      color: var(--black);
-    }
-    .price-new small { font-size: .42em; letter-spacing: 0; }
-    .price-terms {
+    /* Oferta, última seção */
+    .offer-tab { padding: 48px 24px 40px; }
+    .price-label {
       display: inline-block;
-      margin-top: 14px;
-      padding: 10px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: var(--black);
+      background: var(--ink);
       color: var(--lime);
-      font-size: .8rem;
+      font-size: .72rem;
       font-weight: 800;
-      letter-spacing: .08em;
+      letter-spacing: .12em;
       text-transform: uppercase;
+      margin-bottom: 22px;
     }
-    .offer .btn { margin-top: 30px; }
-    .offer .micro { color: #555; }
+    .price-old { color: #7a7a7a; text-decoration: line-through; font-size: 1.05rem; }
+    .price-new { font-size: clamp(3.6rem, 16vw, 4.8rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
+    .price-terms { display: block; margin-top: 14px; font-weight: 700; color: var(--ink); }
+    .price-sub { color: #505050; font-size: .95rem; margin-top: 6px; }
+    .offer-tab .btn { margin-top: 30px; background: var(--ink); color: var(--lime); box-shadow: none; }
+    .offer-tab .btn:hover { background: #1c1c1c; }
+    .offer-tab .micro { color: #6a6a6a; }
 
     footer {
-      padding: 28px 0 44px;
-      font-size: .8rem;
+      padding: 32px 0 48px;
+      font-size: .82rem;
       color: var(--muted);
-      line-height: 1.7;
+      line-height: 1.8;
+      border-top: 1px solid var(--line);
     }
     footer a { color: var(--muted); }
 
-    /* Entrada suave, sem esconder conteúdo sem JS */
     .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
     .js .rv.in { opacity: 1; transform: none; }
 
     @media (min-width: 720px) {
       .wrap { width: min(100% - 48px, 760px); }
-      section { padding: 88px 0; }
+      section { padding: 96px 0; }
       .prof-grid { grid-template-columns: repeat(4, 1fr); }
-      .tab { padding: 64px 48px; }
+      .tab { padding: 60px 48px; }
+      .offer-tab { padding: 60px 48px 52px; }
+      .steps { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -255,87 +328,133 @@
 </head>
 <body>
 
-  <header class="wrap">
-    <a href="#topo" class="logo">365 <span>Dias</span> de Conteúdo</a>
-  </header>
-
   <!-- HERO -->
-  <section class="hero" id="topo">
+  <section class="hero">
     <div class="wrap rv">
-      <span class="kicker">Promoção de Ano Novo</span>
-      <h1>Pare de pensar<br>no que <em>postar.</em></h1>
-      <p class="sub">12 roteiros prontos por mês, para a sua profissão.</p>
+      <p class="top">Planejamento de conteúdo</p>
+      <h1 style="margin-top:28px;">Pare de pensar<br>no que <em>postar.</em></h1>
+      <p class="sub">Roteiros completos todo mês, feitos para a sua profissão.</p>
 
-      <div class="frame">
-        <img src="assets/hero.jpg" alt="Capa do 365 Dias de Conteúdo, com celular e calendário" loading="eager">
+      <div class="mock" aria-hidden="true">
+        <div class="book"><b>365</b></div>
+        <div class="card">
+          <small>Roteiro do mês</small>
+          <strong>3 erros que fazem o cliente desistir antes de agendar</strong>
+          <i class="lime"></i>
+          <i class="short"></i>
+          <i></i>
+        </div>
       </div>
 
-      <div style="margin-top:32px;">
-        <a href="#oferta" class="btn" data-checkout>Quero meu acesso</a>
+      <div style="margin-top:36px;">
+        <a href="#diagnostico" class="btn">Descobrir meu roteiro</a>
+        <span class="micro">Leva menos de 1 minuto.</span>
       </div>
     </div>
   </section>
 
-  <!-- O QUE VEM -->
+  <!-- O QUE RECEBE -->
   <section>
     <div class="wrap rv">
-      <h2>Tudo pronto<br>para gravar.</h2>
-      <div class="chips">
-        <span>Radar do mês</span>
-        <span>Roteiros completos</span>
-        <span>PDF</span>
-        <span>Planilha editável</span>
-        <span>Calendário</span>
-      </div>
-
-      <div class="frame">
-        <img src="assets/produto.jpg" alt="Caixa, tablet e caderno do 365 Dias de Conteúdo" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <!-- ROTEIRO -->
-  <section style="padding-top:0;">
-    <div class="wrap rv">
-      <div class="frame" style="margin-top:0;">
-        <img src="assets/roteiros.jpg" alt="Roteiros completos, calendário de publicação e planilha" loading="lazy">
-      </div>
-      <p class="sub" style="margin-top:28px;">Gancho, roteiro, direção, CTA e legenda. Você só grava.</p>
-    </div>
-  </section>
-
-  <!-- PROFISSÕES (aba branca) -->
-  <section style="padding-top:0;">
-    <div class="wrap rv">
-      <div class="tab">
-        <span class="kicker">Biblioteca inicial</span>
-        <h2>12 profissões</h2>
-        <div class="prof-grid">
-          <span>Esteticista</span>
-          <span>Manicure</span>
-          <span>Cabeleireiro e barbeiro</span>
-          <span>Designer de sobrancelhas e lash designer</span>
-          <span>Psicólogo</span>
-          <span>Nutricionista</span>
-          <span>Fisioterapeuta</span>
-          <span>Dentista</span>
-          <span>Personal trainer</span>
-          <span>Advogado</span>
-          <span>Corretor de imóveis</span>
-          <span>Fotógrafo</span>
+      <h2>O que você recebe</h2>
+      <div class="list">
+        <div>
+          <span class="n">01</span>
+          <p><b>Roteiros completos</b><small>12 por mês, com gancho, fala, direção, CTA e legenda.</small></p>
+        </div>
+        <div>
+          <span class="n">02</span>
+          <p><b>Radar do mês</b><small>Datas, assuntos em alta e oportunidades de conteúdo.</small></p>
+        </div>
+        <div>
+          <span class="n">03</span>
+          <p><b>Calendário de publicação</b><small>Quando postar cada roteiro e o objetivo de cada um.</small></p>
+        </div>
+        <div>
+          <span class="n">04</span>
+          <p><b>Stories, carrosséis e legendas</b><small>Ideias extras para a semana inteira.</small></p>
+        </div>
+        <div>
+          <span class="n">05</span>
+          <p><b>PDF e planilha editável</b><small>Para ler e para organizar sua produção.</small></p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- COMO FUNCIONA -->
+  <section style="padding-top:0;">
+    <div class="wrap rv">
+      <h2>Como funciona</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><p>Escolha o roteiro do mês.</p></div>
+        <div class="step"><b>2</b><p>Grave seguindo a direção pronta.</p></div>
+        <div class="step"><b>3</b><p>Publique no calendário.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGNÓSTICO -->
+  <section id="diagnostico" style="padding-top:0;">
+    <div class="wrap rv">
+      <div class="tab">
+        <span class="kicker">Diagnóstico rápido</span>
+        <h2>Qual é a sua profissão?</h2>
+        <p class="sub">Responda em 1 minuto e envie para o nosso WhatsApp. A gente te mostra os roteiros da sua área.</p>
+
+        <div class="quiz">
+          <div class="q">
+            <span class="qt">Seu nome</span>
+            <input class="field" id="nome" type="text" placeholder="Como você se chama?" autocomplete="given-name">
+          </div>
+
+          <div class="q">
+            <span class="qt">Qual é a sua profissão?</span>
+            <input class="field" id="profissao" type="text" placeholder="Ex.: esteticista, advogado, nutricionista">
+          </div>
+
+          <div class="q">
+            <span class="qt">Você atende</span>
+            <div class="opts" data-group="atendimento">
+              <button class="opt" type="button" aria-pressed="false">Presencialmente</button>
+              <button class="opt" type="button" aria-pressed="false">Online</button>
+              <button class="opt" type="button" aria-pressed="false">Os dois</button>
+            </div>
+          </div>
+
+          <div class="q">
+            <span class="qt">Qual é o seu principal objetivo?</span>
+            <div class="opts" data-group="objetivo">
+              <button class="opt" type="button" aria-pressed="false">Atrair clientes</button>
+              <button class="opt" type="button" aria-pressed="false">Ganhar autoridade</button>
+              <button class="opt" type="button" aria-pressed="false">Manter constância</button>
+            </div>
+          </div>
+
+          <div class="q">
+            <span class="qt">Quanto você publica hoje?</span>
+            <div class="opts" data-group="frequencia">
+              <button class="opt" type="button" aria-pressed="false">Nunca</button>
+              <button class="opt" type="button" aria-pressed="false">De vez em quando</button>
+              <button class="opt" type="button" aria-pressed="false">Toda semana</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn" id="enviar" type="button" disabled>Enviar para o WhatsApp</button>
+        <span class="hint" id="hint">Preencha sua profissão e escolha uma opção em cada pergunta.</span>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
-  <section>
+  <section style="padding-top:0;">
     <div class="wrap rv">
       <h2>Dúvidas</h2>
       <div class="faq">
         <details>
           <summary>É pagamento mensal?</summary>
-          <p>Não. É um pagamento único de R$ 49,90 por 1 ano de acesso.</p>
+          <p>Não. É um pagamento único de R$ 49,90 com 1 ano de acesso.</p>
         </details>
         <details>
           <summary>Tem cobrança automática?</summary>
@@ -349,34 +468,37 @@
     </div>
   </section>
 
-  <!-- OFERTA (última seção) -->
-  <section class="offer" id="oferta">
+  <!-- OFERTA, ÚLTIMA SEÇÃO -->
+  <section style="padding-top:0;" id="oferta">
     <div class="wrap rv">
-      <div class="tab">
-        <span class="kicker">Promoção de Ano Novo</span>
+      <div class="tab offer-tab">
+        <span class="price-label">Promoção de Ano Novo</span>
         <h2>365 Dias de Conteúdo</h2>
-
-        <p class="price-old">De R$ 499,90</p>
+        <p class="price-old" style="margin-top:22px;">De R$ 499,90</p>
         <p class="price-new">R$ 49,90</p>
         <span class="price-terms">Pagamento único · 1 ano de acesso</span>
+        <p class="price-sub">Sem mensalidade e sem cobrança recorrente.</p>
 
-        <a href="#oferta" class="btn" data-checkout>Quero meu acesso</a>
-        <span class="micro">Pague uma única vez. Sem mensalidade.</span>
+        <a href="#" class="btn" data-checkout>Quero meu acesso</a>
+        <span class="micro">Pague uma única vez.</span>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
-      <p><em>[NOME/RAZÃO SOCIAL DO RESPONSÁVEL]</em> · <em>[E-MAIL DE CONTATO]</em></p>
-      <p><a href="#politica-de-privacidade">Privacidade</a> · <a href="#termos-de-uso">Termos de uso</a></p>
-      <p>© <span id="ano">2026</span></p>
+      <p><strong style="color:#fff;">Responsável:</strong> Alexandre Silva</p>
+      <p>CNPJ 51.750.786/0001-03</p>
+      <p><a href="mailto:eualexandreeduardo@gmail.com">eualexandreeduardo@gmail.com</a></p>
+      <p style="margin-top:12px;"><a href="#politica-de-privacidade">Política de privacidade</a> · <a href="#termos-de-uso">Termos de uso</a></p>
+      <p style="margin-top:12px;">© <span id="ano">2026</span> Alexandre Silva</p>
     </div>
   </footer>
 
   <script>
-    // Link de checkout único para todos os botões de compra
+    // ==== CONFIGURAÇÃO ====
     const CHECKOUT_URL = "[INSERIR LINK DE CHECKOUT]";
+    const WHATSAPP = "5521965367765";
 
     document.addEventListener("DOMContentLoaded", function () {
       document.documentElement.classList.add("js");
@@ -392,6 +514,32 @@
       var ano = document.getElementById("ano");
       if (ano) ano.textContent = new Date().getFullYear();
 
+      // Escolhas únicas por grupo
+      document.querySelectorAll(".opts").forEach(function (group) {
+        group.addEventListener("click", function (e) {
+          var btn = e.target.closest(".opt");
+          if (!btn) return;
+          group.querySelectorAll(".opt").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          checkQuiz();
+        });
+      });
+
+      document.getElementById("profissao").addEventListener("input", checkQuiz);
+
+      document.getElementById("enviar").addEventListener("click", function () {
+        var nome = document.getElementById("nome").value.trim();
+        var prof = document.getElementById("profissao").value.trim();
+        var msg = "Olá! Fiz o diagnóstico do 365 Dias de Conteúdo.\n\n" +
+          (nome ? "Nome: " + nome + "\n" : "") +
+          "Profissão: " + prof + "\n" +
+          "Atendimento: " + answer("atendimento") + "\n" +
+          "Objetivo: " + answer("objetivo") + "\n" +
+          "Publicação hoje: " + answer("frequencia");
+        window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      });
+
+      // Animação de entrada
       var items = document.querySelectorAll(".rv");
       if (!("IntersectionObserver" in window)) {
         items.forEach(function (el) { el.classList.add("in"); });
@@ -404,6 +552,20 @@
       }, { threshold: 0.1 });
       items.forEach(function (el) { io.observe(el); });
     });
+
+    function answer(group) {
+      var sel = document.querySelector('.opts[data-group="' + group + '"] .opt[aria-pressed="true"]');
+      return sel ? sel.textContent : "não informado";
+    }
+
+    function checkQuiz() {
+      var ok = document.getElementById("profissao").value.trim().length > 1 &&
+        answer("atendimento") !== "não informado" &&
+        answer("objetivo") !== "não informado" &&
+        answer("frequencia") !== "não informado";
+      document.getElementById("enviar").disabled = !ok;
+      document.getElementById("hint").style.display = ok ? "none" : "block";
+    }
   </script>
 </body>
 </html>
